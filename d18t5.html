@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Inventory & Order Management</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 20px;
+        }
+        
+        .inventory-section {
+            flex: 1;
+            min-width: 300px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .order-section {
+            flex: 1;
+            min-width: 300px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            color: #764ba2;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid #667eea;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .product-price {
+            font-weight: 700;
+            color: #764ba2;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .product-stock {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .product-supplier {
+            color: #888;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+        
+        .order-form {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        button {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+            width: 100%;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .order-summary {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #764ba2;
+            border-top: 2px solid #eee;
+            margin-top: 10px;
+        }
+        
+        .order-confirmation {
+            background: #f0f7ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px dashed #667eea;
+            display: none;
+        }
+        
+        .confirmation-title {
+            text-align: center;
+            color: #764ba2;
+            margin-bottom: 15px;
+        }
+        
+        .confirmation-content {
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .stock-low {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        
+        .stock-ok {
+            color: #27ae60;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            margin: 0 10px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .action-buttons button {
+            flex: 1;
+        }
+        
+        .add-to-cart {
+            background: linear-gradient(to right, #27ae60, #2ecc71);
+        }
+        
+        .update-stock {
+            background: linear-gradient(to right, #3498db, #2980b9);
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>E-Commerce Inventory & Order Management</h1>
+            <p class="subtitle">Manage your products and process customer orders</p>
+        </header>
+        
+        <div class="content">
+            <div class="inventory-section">
+                <h2 class="section-title">Product Inventory</h2>
+                
+                <div class="product-grid" id="productGrid">
+                    <!-- Product cards will be generated here -->
+                </div>
+                
+                <div class="order-form">
+                    <h3>Update Product Stock</h3>
+                    <div class="form-group">
+                        <label for="productSelect">Select Product</label>
+                        <select id="productSelect">
+                            <option value="">-- Choose a product --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="stockUpdate">New Stock Quantity</label>
+                        <input type="number" id="stockUpdate" min="0" value="10">
+                    </div>
+                    
+                    <button id="updateStockBtn">Update Stock</button>
+                </div>
+            </div>
+            
+            <div class="order-section">
+                <h2 class="section-title">Order Management</h2>
+                
+                <div class="order-form">
+                    <h3>Create New Order</h3>
+                    <div class="form-group">
+                        <label for="orderProductSelect">Select Product</label>
+                        <select id="orderProductSelect">
+                            <option value="">-- Choose a product --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="orderQuantity">Quantity</label>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" id="decreaseQty">-</button>
+                            <input type="number" id="orderQuantity" class="quantity-input" min="1" value="1">
+                            <button class="quantity-btn" id="increaseQty">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="add-to-cart" id="addToCart">Add to Order</button>
+                        <button id="clearOrder">Clear Order</button>
+                    </div>
+                </div>
+                
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div id="orderItems">
+                        <!-- Order items will appear here -->
+                        <p style="text-align: center; color: #888; padding: 20px;">No items in order yet</p>
+                    </div>
+                    <div class="order-total">
+                        <span>Total:</span>
+                        <span id="orderTotal">$0.00</span>
+                    </div>
+                    
+                    <button id="placeOrderBtn">Place Order</button>
+                </div>
+                
+                <div class="order-confirmation" id="orderConfirmation">
+                    <h3 class="confirmation-title">Order Confirmation</h3>
+                    <div class="confirmation-content" id="confirmationContent">
+                        <!-- Order confirmation will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product catalog stored as objects
+        const products = [
+            {
+                id: 1,
+                name: "Wireless Bluetooth Headphones",
+                price: 79.99,
+                stock: 15,
+                supplier: {
+                    name: "AudioTech Inc.",
+                    email: "orders@audiotech.com"
+                }
+            },
+            {
+                id: 2,
+                name: "Smart Fitness Watch",
+                price: 129.99,
+                stock: 8,
+                supplier: {
+                    name: "FitGear Co.",
+                    email: "supply@fitgear.com"
+                }
+            },
+            {
+                id: 3,
+                name: "USB-C Laptop Charger",
+                price: 29.99,
+                stock: 25,
+                supplier: {
+                    name: "PowerSolutions Ltd.",
+                    email: "sales@powersolutions.com"
+                }
+            },
+            {
+                id: 4,
+                name: "Mechanical Keyboard",
+                price: 89.99,
+                stock: 5,
+                supplier: {
+                    name: "KeyMasters LLC"
+                    // No email provided to demonstrate optional chaining
+                }
+            },
+            {
+                id: 5,
+                name: "Wireless Mouse",
+                price: 24.99,
+                stock: 30,
+                // No supplier info to demonstrate optional chaining
+            }
+        ];
+
+        // Current order
+        let currentOrder = {
+            items: [],
+            total: 0
+        };
+
+        // DOM elements
+        const productGrid = document.getElementById('productGrid');
+        const productSelect = document.getElementById('productSelect');
+        const orderProductSelect = document.getElementById('orderProductSelect');
+        const stockUpdateInput = document.getElementById('stockUpdate');
+        const updateStockBtn = document.getElementById('updateStockBtn');
+        const orderQuantityInput = document.getElementById('orderQuantity');
+        const decreaseQtyBtn = document.getElementById('decreaseQty');
+        const increaseQtyBtn = document.getElementById('increaseQty');
+        const addToCartBtn = document.getElementById('addToCart');
+        const clearOrderBtn = document.getElementById('clearOrder');
+        const orderItemsDiv = document.getElementById('orderItems');
+        const orderTotalSpan = document.getElementById('orderTotal');
+        const placeOrderBtn = document.getElementById('placeOrderBtn');
+        const orderConfirmationDiv = document.getElementById('orderConfirmation');
+        const confirmationContentDiv = document.getElementById('confirmationContent');
+
+        // Initialize the application
+        function init() {
+            renderProducts();
+            populateSelects();
+            setupEventListeners();
+        }
+
+        // Render product cards using object destructuring
+        function renderProducts() {
+            productGrid.innerHTML = '';
+            
+            products.forEach(product => {
+                // Object destructuring to extract product details
+                const { id, name, price, stock, supplier } = product;
+                
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-name">${name}</div>
+                    <div class="product-price">$${price.toFixed(2)}</div>
+                    <div class="product-stock ${stock < 10 ? 'stock-low' : 'stock-ok'}">
+                        Stock: ${stock} ${stock < 10 ? '(Low Stock)' : ''}
+                    </div>
+                    <div class="product-supplier">
+                        Supplier: ${supplier?.name || 'Not specified'}
+                        ${supplier?.email ? `<br>Email: ${supplier.email}` : ''}
+                    </div>
+                `;
+                
+                productGrid.appendChild(productCard);
+            });
+        }
+
+        // Populate dropdown selects
+        function populateSelects() {
+            productSelect.innerHTML = '<option value="">-- Choose a product --</option>';
+            orderProductSelect.innerHTML = '<option value="">-- Choose a product --</option>';
+            
+            products.forEach(product => {
+                const option1 = document.createElement('option');
+                option1.value = product.id;
+                option1.textContent = product.name;
+                productSelect.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = product.id;
+                option2.textContent = product.name;
+                orderProductSelect.appendChild(option2);
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            updateStockBtn.addEventListener('click', updateStock);
+            decreaseQtyBtn.addEventListener('click', () => adjustQuantity(-1));
+            increaseQtyBtn.addEventListener('click', () => adjustQuantity(1));
+            addToCartBtn.addEventListener('click', addToCart);
+            clearOrderBtn.addEventListener('click', clearOrder);
+            placeOrderBtn.addEventListener('click', placeOrder);
+            orderQuantityInput.addEventListener('change', validateQuantity);
+        }
+
+        // Update stock using spread operator
+        function updateStock() {
+            const productId = parseInt(productSelect.value);
+            const newStock = parseInt(stockUpdateInput.value);
+            
+            if (!productId || isNaN(newStock) || newStock < 0) {
+                alert('Please select a product and enter a valid stock quantity');
+                return;
+            }
+            
+            // Find product index
+            const productIndex = products.findIndex(p => p.id === productId);
+            
+            if (productIndex !== -1) {
+                // Update stock using spread operator
+                products[productIndex] = {
+                    ...products[productIndex],
+                    stock: newStock
+                };
+                
+                renderProducts();
+                alert(`Stock updated successfully for ${products[productIndex].name}`);
+            }
+        }
+
+        // Adjust order quantity
+        function adjustQuantity(change) {
+            let newQty = parseInt(orderQuantityInput.value) + change;
+            if (newQty < 1) newQty = 1;
+            orderQuantityInput.value = newQty;
+        }
+
+        // Validate quantity input
+        function validateQuantity() {
+            if (orderQuantityInput.value < 1) {
+                orderQuantityInput.value = 1;
+            }
+        }
+
+        // Add item to cart
+        function addToCart() {
+            const productId = parseInt(orderProductSelect.value);
+            const quantity = parseInt(orderQuantityInput.value);
+            
+            if (!productId) {
+                alert('Please select a product');
+                return;
+            }
+            
+            // Find product
+            const product = products.find(p => p.id === productId);
+            
+            if (!product) {
+                alert('Product not found');
+                return;
+            }
+            
+            // Check stock
+            if (product.stock < quantity) {
+                alert(`Insufficient stock. Only ${product.stock} available.`);
+                return;
+            }
+            
+            // Check if product already in cart
+            const existingItemIndex = currentOrder.items.findIndex(item => item.product.id === productId);
+            
+            if (existingItemIndex !== -1) {
+                // Update quantity
+                currentOrder.items[existingItemIndex].quantity += quantity;
+            } else {
+                // Add new item
+                currentOrder.items.push({
+                    product: product,
+                    quantity: quantity
+                });
+            }
+            
+            updateOrderDisplay();
+        }
+
+        // Update order display
+        function updateOrderDisplay() {
+            // Calculate total using rest parameter
+            currentOrder.total = getTotal(...currentOrder.items);
+            
+            // Update order items display
+            if (currentOrder.items.length === 0) {
+                orderItemsDiv.innerHTML = '<p style="text-align: center; color: #888; padding: 20px;">No items in order yet</p>';
+            } else {
+                orderItemsDiv.innerHTML = '';
+                currentOrder.items.forEach(item => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'order-item';
+                    itemDiv.innerHTML = `
+                        <span>${item.product.name} x${item.quantity}</span>
+                        <span>$${(item.product.price * item.quantity).toFixed(2)}</span>
+                    `;
+                    orderItemsDiv.appendChild(itemDiv);
+                });
+            }
+            
+            // Update total
+            orderTotalSpan.textContent = `$${currentOrder.total.toFixed(2)}`;
+        }
+
+        // Clear order
+        function clearOrder() {
+            currentOrder = {
+                items: [],
+                total: 0
+            };
+            updateOrderDisplay();
+        }
+
+        // Calculate total using rest parameter
+        function getTotal(...items) {
+            return items.reduce((total, item) => {
+                return total + (item.product.price * item.quantity);
+            }, 0);
+        }
+
+        // Place order
+        function placeOrder() {
+            if (currentOrder.items.length === 0) {
+                alert('Please add items to your order');
+                return;
+            }
+            
+            // Check stock availability
+            for (const item of currentOrder.items) {
+                if (item.product.stock < item.quantity) {
+                    alert(`Insufficient stock for ${item.product.name}. Only ${item.product.stock} available.`);
+                    return;
+                }
+            }
+            
+            // Update stock using spread operator
+            currentOrder.items.forEach(item => {
+                const productIndex = products.findIndex(p => p.id === item.product.id);
+                if (productIndex !== -1) {
+                    products[productIndex] = {
+                        ...products[productIndex],
+                        stock: products[productIndex].stock - item.quantity
+                    };
+                }
+            });
+            
+            // Generate order confirmation using template literals
+            generateOrderConfirmation();
+            
+            // Reset order
+            clearOrder();
+            
+            // Update product display
+            renderProducts();
+            populateSelects();
+        }
+
+        // Generate order confirmation using template literals
+        function generateOrderConfirmation() {
+            const orderDate = new Date().toLocaleString();
+            
+            // Using optional chaining for supplier email
+            const confirmation = `
+ORDER CONFIRMATION
+==================
+
+Order Date: ${orderDate}
+Order ID: #${Math.floor(100000 + Math.random() * 900000)}
+
+ITEMS ORDERED:
+${currentOrder.items.map(item => `
+• ${item.product.name}
+  Quantity: ${item.quantity}
+  Price: $${item.product.price.toFixed(2)} each
+  Subtotal: $${(item.product.price * item.quantity).toFixed(2)}
+  Supplier: ${item.product.supplier?.name || 'Not specified'}
+  ${item.product.supplier?.email ? `Contact: ${item.product.supplier.email}` : ''}
+`).join('')}
+
+TOTAL: $${currentOrder.total.toFixed(2)}
+
+Thank you for your order!
+            `;
+            
+            confirmationContentDiv.textContent = confirmation;
+            orderConfirmationDiv.style.display = 'block';
+            
+            // Scroll to confirmation
+            orderConfirmationDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize the application
+        init();
+    </script>
+</body>
+</html>
